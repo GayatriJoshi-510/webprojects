@@ -1,0 +1,143 @@
+<html>
+<head><style>
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background-color:#f0f0f0;
+}
+
+table{
+background-color:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+.b{
+background-color:brown;
+color:yellow;
+padding:15px 30px;
+text-align:center;
+font-size:25px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.b:hover{
+background-color:darkred;
+}
+
+.t{
+font-size:25px;
+width:100%;
+text-align:right;
+padding:10px;
+}
+
+.h{
+background-color:green;
+color:white;
+padding:10px;
+border-radius:5px;
+}
+
+</style>
+
+<script>
+
+function ac()
+{
+document.getElementById("res").value="";
+}
+
+function del()
+{
+var x=document.getElementById("res").value;
+document.getElementById("res").value=x.slice(0,-1);
+}
+
+function show(input)
+{
+document.getElementById("res").value+=input;
+}
+
+function cal()
+{
+try
+{
+var output=eval(document.getElementById("res").value);
+document.getElementById("res").value=output;
+}
+catch(err)
+{
+document.getElementById("res").value="Error";
+}
+}
+
+</script>
+</head>
+
+<body>
+
+<table border="1" cellspacing="5px" cellpadding="5px">
+
+<caption>
+<h1 class="h">SIMPLE CALCULATOR</h1>
+</caption>
+
+<tr>
+<td colspan="2" align="center" bgcolor="black">
+<input type="text" class="t" id="res" readonly>
+</td>
+
+<td align="center">
+<button class="b" onclick="ac()">AC</button>
+</td>
+
+<td align="center">
+<button class="b" onclick="del()">DEL</button>
+</td>
+</tr>
+
+<tr>
+<td align="center"><button class="b" onclick="show('1')">1</button></td>
+<td align="center"><button class="b" onclick="show('2')">2</button></td>
+<td align="center"><button class="b" onclick="show('3')">3</button></td>
+<td align="center"><button class="b" onclick="show('+')">+</button></td>
+</tr>
+
+<tr>
+<td align="center"><button class="b" onclick="show('4')">4</button></td>
+<td align="center"><button class="b" onclick="show('5')">5</button></td>
+<td align="center"><button class="b" onclick="show('6')">6</button></td>
+<td align="center"><button class="b" onclick="show('-')">-</button></td>
+</tr>
+
+<tr>
+<td align="center"><button class="b" onclick="show('7')">7</button></td>
+<td align="center"><button class="b" onclick="show('8')">8</button></td>
+<td align="center"><button class="b" onclick="show('9')">9</button></td>
+<td align="center"><button class="b" onclick="show('*')">*</button></td>
+</tr>
+
+<tr>
+<td align="center"><button class="b" onclick="show('0')">0</button></td>
+<td align="center"><button class="b" onclick="show('.')">.</button></td>
+<td align="center"><button class="b" onclick="show('%')">%</button></td>
+<td align="center"><button class="b" onclick="show('/')">/</button></td>
+</tr>
+
+<tr>
+<td colspan="4" align="center">
+<button class="b" onclick="cal()">=</button>
+</td>
+</tr>
+
+</table>
+
+</body>
+</html>

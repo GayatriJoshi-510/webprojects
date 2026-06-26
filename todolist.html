@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List</title>
+
+<style>
+
+/* Page Styling */
+body{
+font-family:Arial, sans-serif;
+background-color:#f0f0f0;
+text-align:center;
+}
+
+/* Main Container */
+.container{
+width:500px;
+margin:auto;
+margin-top:50px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+/* Input Box */
+input{
+width:70%;
+padding:10px;
+font-size:18px;
+}
+
+/* Buttons */
+button{
+padding:10px;
+font-size:16px;
+cursor:pointer;
+margin:3px;
+}
+
+/* Task List */
+li{
+list-style:none;
+background:#e6e6e6;
+margin:10px;
+padding:10px;
+border-radius:5px;
+}
+
+/* Completed Task Style */
+.done{
+text-decoration:line-through;
+color:green;
+}
+
+</style>
+
+<script>
+
+/* Load tasks when page opens */
+window.onload=function()
+{
+loadTasks();
+};
+
+/* Add New Task */
+function addTask()
+{
+var taskInput=document.getElementById("task");
+var task=taskInput.value.trim();
+
+if(task=="")
+{
+alert("Please enter a task");
+return;
+}
+
+/* Create task object */
+var taskObj={
+text:task,
+completed:false
+};
+
+/* Get old tasks */
+var tasks=getTasks();
+
+/* Add new task */
+tasks.push(taskObj);
+
+/* Save to local storage */
+localStorage.setItem("tasks",JSON.stringify(tasks));
+
+/* Display again */
+loadTasks();
+
+/* Clear input box */
+taskInput.value="";
+}
+
+/* Get tasks from local storage */
+function getTasks()
+{
+var tasks=localStorage.getItem("tasks");
+
+if(tasks==null)
+{
+return [];
+}
+
+return JSON.parse(tasks);
+}
+
+/* Display all tasks */
+function loadTasks()
+{
+var list=document.getElementById("list");
+list.innerHTML="";
+
+var tasks=getTasks();
+
+var completedCount=0;
+
+/* Loop through tasks */
+for(var i=0;i<tasks.length;i++)
+{
+var li=document.createElement("li");
+
+if(tasks[i].completed)
+{
+li.classList.add("done");
+completedCount++;
+}
+
+li.innerHTML=
+tasks[i].text+
+" <button onclick='completeTask("+i+")'>✔</button>"+
+" <button onclick='deleteTask("+i+")'>Delete</button>";
+
+list.appendChild(li);
+}
+
+/* Update counters */
+document.getElementById("total").innerHTML=tasks.length;
+document.getElementById("completed").innerHTML=completedCount;
+}
+
+/* Mark task complete */
+function completeTask(index)
+{
+var tasks=getTasks();
+
+tasks[index].completed=!tasks[index].completed;
+
+localStorage.setItem("tasks",JSON.stringify(tasks));
+
+loadTasks();
+}
+
+/* Delete one task */
+function deleteTask(index)
+{
+var tasks=getTasks();
+
+tasks.splice(index,1);
+
+localStorage.setItem("tasks",JSON.stringify(tasks));
+
+loadTasks();
+}
+
+/* Delete all tasks */
+function deleteAll()
+{
+if(confirm("Delete all tasks?"))
+{
+localStorage.removeItem("tasks");
+loadTasks();
+}
+}
+
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>TO-DO LIST</h1>
+
+<input type="text" id="task" placeholder="Enter Task">
+
+<button onclick="addTask()">Add Task</button>
+
+<br><br>
+
+<h3>Total Tasks: <span id="total">0</span></h3>
+
+<h3>Completed Tasks: <span id="completed">0</span></h3>
+
+<button onclick="deleteAll()">Delete All Tasks</button>
+
+<hr>
+
+<ul id="list"></ul>
+
+</div>
+
+</body>
+</html>

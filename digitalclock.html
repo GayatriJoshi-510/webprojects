@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Advanced Digital Clock</title>
+
+<style>
+
+/* Page Styling */
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial,sans-serif;
+transition:0.5s;
+}
+
+/* Clock Container */
+.clock{
+background:black;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0px 0px 20px gray;
+}
+
+/* Greeting */
+#greeting{
+font-size:30px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+/* Time */
+#time{
+font-size:50px;
+font-weight:bold;
+color:cyan;
+}
+
+/* Day */
+#day{
+font-size:25px;
+color:yellow;
+margin-top:10px;
+}
+
+/* Date */
+#date{
+font-size:20px;
+color:white;
+margin-top:10px;
+}
+
+/* Time Zone */
+#timezone{
+font-size:18px;
+color:lightgreen;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+
+<h1 style="color:white;">DIGITAL CLOCK</h1>
+
+<!-- Greeting Message -->
+<div id="greeting"></div>
+
+<!-- Time -->
+<div id="time"></div>
+
+<!-- Day -->
+<div id="day"></div>
+
+<!-- Date -->
+<div id="date"></div>
+
+<!-- Time Zone -->
+<div id="timezone"></div>
+
+</div>
+
+<script>
+
+/* Function to Update Clock */
+function showTime()
+{
+var now = new Date();
+
+/* Get Hours, Minutes, Seconds */
+var hours = now.getHours();
+var minutes = now.getMinutes();
+var seconds = now.getSeconds();
+
+/* AM PM Logic */
+var ampm = "AM";
+
+if(hours >= 12)
+{
+ampm = "PM";
+}
+
+if(hours > 12)
+{
+hours = hours - 12;
+}
+
+if(hours == 0)
+{
+hours = 12;
+}
+
+/* Add Leading Zero */
+if(hours < 10)
+{
+hours = "0" + hours;
+}
+
+if(minutes < 10)
+{
+minutes = "0" + minutes;
+}
+
+if(seconds < 10)
+{
+seconds = "0" + seconds;
+}
+
+/* Display Time */
+document.getElementById("time").innerHTML =
+hours + ":" + minutes + ":" + seconds + " " + ampm;
+
+/* Days Array */
+var days = [
+"Sunday",
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday"
+];
+
+/* Display Day */
+document.getElementById("day").innerHTML =
+days[now.getDay()];
+
+/* Display Date */
+document.getElementById("date").innerHTML =
+now.toDateString();
+
+/* Greeting Message + Background Change */
+
+var greeting = "";
+
+if(now.getHours() < 12)
+{
+greeting = "Good Morning";
+document.body.style.backgroundColor = "#FFF8DC";
+}
+else if(now.getHours() < 18)
+{
+greeting = "Good Afternoon";
+document.body.style.backgroundColor = "#ADD8E6";
+}
+else
+{
+greeting = "Good Evening";
+document.body.style.backgroundColor = "#2F4F4F";
+}
+
+/* Show Greeting */
+document.getElementById("greeting").innerHTML =
+greeting;
+
+/* Show Time Zone */
+document.getElementById("timezone").innerHTML =
+"Time Zone: IST";
+
+}
+
+/* Run Every Second */
+setInterval(showTime,1000);
+
+/* Run Immediately */
+showTime();
+
+</script>
+
+</body>
+</html>
